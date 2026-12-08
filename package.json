@@ -1,9 +1,9 @@
 {
   "name": "breus-ug",
   "version": "1.0.0",
-  "main": "server.js",
+  "main": "Ben.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node Ben.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

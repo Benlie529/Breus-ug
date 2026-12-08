@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071d31">
+  <title>Admin accounts | breus-ug</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071d31;--panel:#102b48;--panel2:#0b2239;--line:rgba(164,213,255,.15);--text:#edf8ff;--muted:#a9c5de;--blue:#52c3ff;--blue2:#00a8ff;--green:#3bd98c;--red:#ff8f8f}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 0,rgba(82,195,255,.12),transparent 25%),var(--bg);color:var(--text);font:15px/1.5 Arial,Helvetica,sans-serif}button,input{font:inherit}button{cursor:pointer}.layout{min-height:100vh;display:grid;grid-template-columns:235px 1fr}.sidebar{padding:24px 18px;background:#081a2b;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.06em}.mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#041d32;font-weight:900}.navlabel{font-size:.72rem;color:#7995ad;text-transform:uppercase;letter-spacing:.12em;font-weight:800}.navitem{padding:11px 12px;border:1px solid #52c3ff25;border-radius:10px;background:#52c3ff0d;color:#d9f1ff;font-weight:700}.sidebar-note{margin-top:auto;color:#7995ad;font-size:.8rem}.content{width:min(1440px,100%);margin:auto;padding:34px clamp(18px,4vw,54px)}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.title h1{margin:0;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.05em}.title p{margin:5px 0 0;color:var(--muted)}.top-actions{display:flex;gap:10px}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#ffffff08;color:var(--text);font-weight:700}.btn:hover{border-color:#52c3ff70}.btn.primary{border:0;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#041d32}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}.card,.panel{background:linear-gradient(160deg,#102b48,#0a2036);border:1px solid var(--line);border-radius:16px}.card{padding:19px}.card-label{color:var(--muted);font-size:.85rem}.card-value{font-size:1.9rem;font-weight:800;letter-spacing:-.04em;margin-top:8px}.panel{padding:20px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.panel-head h2{margin:0;font-size:1.15rem}.search{width:min(330px,100%);border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#ffffff08;color:var(--text);outline:none}.search:focus{border-color:var(--blue)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:780px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #ffffff12;white-space:nowrap}th{font-size:.75rem;color:#9ebbd3;text-transform:uppercase;letter-spacing:.08em}td{font-size:.88rem}.name{font-weight:700}.subtle{color:var(--muted);font-size:.78rem}.balance{font-variant-numeric:tabular-nums;font-weight:700}.status{min-height:24px;color:var(--muted);font-size:.88rem}.status.error{color:var(--red)}.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;color:var(--muted);font-size:.85rem}.pager-actions{display:flex;gap:8px}.pager button:disabled{opacity:.45;cursor:not-allowed}.empty{text-align:center;color:var(--muted);padding:30px}.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 10%,#52c3ff20,transparent 30%),linear-gradient(155deg,#061727,#071d31 55%,#0d2340)}.auth{width:min(460px,100%);padding:30px;border:1px solid var(--line);border-radius:20px;background:#0b2239;box-shadow:0 24px 70px #0006}.auth .brand{margin-bottom:26px}.auth h1{font-size:1.8rem;margin:0 0 6px}.auth p{color:var(--muted);margin:0 0 22px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:.84rem;font-weight:700}.field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;color:var(--text);outline:none}.field input:focus{border-color:var(--blue)}.auth .btn{width:100%;margin-top:7px}.auth-message{min-height:24px;margin-top:12px;color:var(--red);font-size:.88rem}.auth-message.success{color:var(--green)}.hidden{display:none!important}.api-hint{font-size:.76rem!important;line-height:1.5;margin:12px 0 0!important}.api-hint code{color:#dff4ff}.loading{text-align:center;color:var(--muted);padding:26px}.footer{margin-top:16px;color:#7995ad;font-size:.78rem}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{padding:12px 18px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line)}.sidebar-note{display:none}.navlabel{display:none}.content{padding-top:22px}.cards{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.topbar,.panel-head{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr}.top-actions{width:100%}.top-actions button{flex:1}.panel{padding:14px}.search{width:100%}}
+  </style>
+</head>
+<body>
+  <section class="auth-wrap" id="authView">
+    <form class="auth" id="adminLoginForm">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">B</span><span>breus-ug <span class="subtle">/ admin</span></span></a>
+      <h1>Administrator sign in</h1><p>Sign in with the administrator phone number and password configured for the server.</p>
+      <div class="field"><label for="apiBase">API server URL</label><input id="apiBase" type="url" placeholder="https://your-api.example.com/api" autocomplete="url"></div>
+      <div class="field"><label for="adminPhone">Admin phone number</label><input id="adminPhone" name="phone" type="tel" autocomplete="username" required></div>
+      <div class="field"><label for="adminPassword">Password</label><input id="adminPassword" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn primary" type="submit">Sign in securely</button><div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+      <p class="api-hint">The API URL is saved in this browser for the other breus-ug forms. For a same-origin setup, leave it empty.</p>
+    </form>
+  </section>
+
+  <div class="layout hidden" id="dashboardView">
+    <aside class="sidebar"><a class="brand" href="./"><span class="mark" aria-hidden="true">B</span><span>breus-ug</span></a><div class="navlabel">Administration</div><div class="navitem">User accounts</div><div class="sidebar-note">Private administrator area<br>Account credentials are never displayed.</div></aside>
+    <main class="content">
+      <header class="topbar"><div class="title"><h1>Account overview</h1><p>Monitor registered customer accounts and balances.</p></div><div class="top-actions"><button class="btn" id="refreshBtn" type="button">Refresh</button><button class="btn" id="logoutBtn" type="button">Sign out</button></div></header>
+      <section class="cards" aria-label="Account summary"><article class="card"><div class="card-label">Customer accounts</div><div class="card-value" id="userCount">—</div></article><article class="card"><div class="card-label">Combined customer balance</div><div class="card-value" id="totalBalance">—</div></article><article class="card"><div class="card-label">Joined this month</div><div class="card-value" id="joinedThisMonth">—</div></article></section>
+      <section class="panel"><div class="panel-head"><h2>Customer accounts</h2><input class="search" id="searchInput" type="search" placeholder="Search name, phone, or referral code" aria-label="Search customer accounts"></div><div class="status" id="tableStatus" role="status" aria-live="polite">Loading accounts…</div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Balance</th><th>Daily earnings</th><th>Referral code</th><th>Joined</th></tr></thead><tbody id="usersBody"><tr><td class="loading" colspan="6">Loading…</td></tr></tbody></table></div><div class="pager"><span id="pageInfo">—</span><div class="pager-actions"><button class="btn" id="prevBtn" type="button">Previous</button><button class="btn" id="nextBtn" type="button">Next</button></div></div></section>
+      <div class="footer">For security, customer password data is not available in this panel.</div>
+    </main>
+  </div>
+
+  <script>
+    const authView = document.getElementById("authView");
+    const dashboardView = document.getElementById("dashboardView");
+    const authForm = document.getElementById("adminLoginForm");
+    const authMessage = document.getElementById("authMessage");
+    const apiInput = document.getElementById("apiBase");
+    const tokenKey = "breus-ug-token";
+    const apiKey = "breus-api-base";
+    let apiBase = (localStorage.getItem(apiKey) || window.BREUS_API_BASE || "/api").replace(/\/$/, "");
+    let token = sessionStorage.getItem(tokenKey) || "";
+    let page = 1;
+    let total = 0;
+    let debounce;
+    apiInput.value = apiBase === "/api" ? "" : apiBase;
+
+    function setAuthMessage(text, success = false) { authMessage.textContent = text; authMessage.className = `auth-message${success ? " success" : ""}`; }
+    function headers() { return { Authorization: `Bearer ${token}` }; }
+    async function api(path) {
+      const response = await fetch(`${apiBase}${path}`, { headers: headers() });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Request failed");
+      return data;
+    }
+    function formatMoney(value) {
+      return new Intl.NumberFormat("en-UG", { style: "currency", currency: "UGX", maximumFractionDigits: 0 }).format(Number(value) || 0);
+    }
+    function formatDate(seconds) {
+      if (!seconds) return "—";
+      return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(Number(seconds) * 1000));
+    }
+    function showAuth(message = "") {
+      dashboardView.classList.add("hidden"); authView.classList.remove("hidden"); setAuthMessage(message);
+    }
+    function showDashboard() { authView.classList.add("hidden"); dashboardView.classList.remove("hidden"); }
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+    }
+    async function loadSummary() {
+      const stats = await api("/admin/summary");
+      document.getElementById("userCount").textContent = Number(stats.userCount).toLocaleString();
+      document.getElementById("totalBalance").textContent = formatMoney(stats.totalBalance);
+      document.getElementById("joinedThisMonth").textContent = Number(stats.joinedThisMonth).toLocaleString();
+    }
+    async function loadUsers() {
+      const status = document.getElementById("tableStatus");
+      const body = document.getElementById("usersBody");
+      status.className = "status"; status.textContent = "Loading accounts…";
+      try {
+        const search = document.getElementById("searchInput").value.trim();
+        const query = new URLSearchParams({ page: String(page), limit: "20", search });
+        const result = await api(`/admin/users?${query}`);
+        total = result.total;
+        if (!result.users.length) body.innerHTML = '<tr><td class="empty" colspan="6">No customer accounts found.</td></tr>';
+        else body.innerHTML = result.users.map((user) => `<tr><td><div class="name">${escapeHTML(user.username || "Customer")}</div><div class="subtle">ID ${escapeHTML(user.id)}</div></td><td>${escapeHTML(user.phone)}</td><td class="balance">${formatMoney(user.balance)}</td><td>${formatMoney(user.dailyEarnings)}</td><td>${escapeHTML(user.referralCode)}</td><td>${formatDate(user.createdAt)}</td></tr>`).join("");
+        const pages = Math.max(1, Math.ceil(total / 20));
+        document.getElementById("pageInfo").textContent = `${total.toLocaleString()} account${total === 1 ? "" : "s"} · Page ${page} of ${pages}`;
+        document.getElementById("prevBtn").disabled = page <= 1;
+        document.getElementById("nextBtn").disabled = page >= pages;
+        status.textContent = "";
+      } catch (error) {
+        status.className = "status error"; status.textContent = error.message;
+        if (/administrator|session|sign in/i.test(error.message)) { sessionStorage.removeItem(tokenKey); token = ""; showAuth("Please sign in with an administrator account."); }
+      }
+    }
+    async function loadDashboard() {
+      try { await api("/admin/summary"); showDashboard(); await Promise.all([loadSummary(), loadUsers()]); }
+      catch (error) { token = ""; sessionStorage.removeItem(tokenKey); showAuth(error.message === "Administrator access is required" ? "This account does not have administrator access." : "Please sign in with an administrator account."); }
+    }
+    authForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = authForm.querySelector("button[type=submit]");
+      apiBase = (apiInput.value.trim() || "/api").replace(/\/$/, "");
+      if (!apiBase.startsWith("/") && !/^https:\/\//i.test(apiBase)) return setAuthMessage("Use a relative /api path or an HTTPS API URL.");
+      localStorage.setItem(apiKey, apiBase);
+      button.disabled = true; button.textContent = "Signing in…"; setAuthMessage("");
+      try {
+        const response = await fetch(`${apiBase}/login`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ phone:authForm.phone.value.trim(), password:authForm.password.value }) });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Could not sign in");
+        if (data.user?.role !== "admin") throw new Error("This account does not have administrator access.");
+        token = data.token; sessionStorage.setItem(tokenKey, token); authForm.reset(); await loadDashboard();
+      } catch (error) { setAuthMessage(error.message || "Could not connect to the API. Check the API URL and try again."); }
+      finally { button.disabled = false; button.textContent = "Sign in securely"; }
+    });
+    document.getElementById("refreshBtn").addEventListener("click", () => Promise.all([loadSummary(), loadUsers()]));
+    document.getElementById("logoutBtn").addEventListener("click", () => { token = ""; sessionStorage.removeItem(tokenKey); showAuth("You have signed out."); });
+    document.getElementById("prevBtn").addEventListener("click", () => { if (page > 1) { page--; loadUsers(); } });
+    document.getElementById("nextBtn").addEventListener("click", () => { if (page * 20 < total) { page++; loadUsers(); } });
+    document.getElementById("searchInput").addEventListener("input", () => { clearTimeout(debounce); debounce = setTimeout(() => { page = 1; loadUsers(); }, 250); });
+    if (token) loadDashboard();
+  </script>
+</body>
+</html>
