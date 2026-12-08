@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071d31">
+  <title>Create account | breus-ug</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071d31;--line:rgba(164,213,255,.16);--text:#edf8ff;--muted:#bad6ed;--blue:#52c3ff;--blue2:#00a8ff;--green:#3bd98c}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;font:16px/1.55 Arial,Helvetica,sans-serif;color:var(--text);background:radial-gradient(circle at 15% 10%,rgba(82,195,255,.17),transparent 30%),linear-gradient(155deg,#061727,var(--bg) 55%,#0d2340)}
+    a{color:inherit}.shell{width:min(1020px,100%);min-height:650px;display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:rgba(10,31,52,.9);box-shadow:0 24px 70px #0006}.intro{padding:42px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(82,195,255,.13),transparent 58%),#0a2036;border-right:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.06em}.mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#041d32;font-weight:900;font-size:1.2rem}.intro-copy{max-width:390px}.eyebrow{color:var(--blue);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.intro h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.03;letter-spacing:-.06em;margin:12px 0}.intro p,.footnote{color:var(--muted)}.perks{display:grid;gap:10px;margin-top:26px}.perk{padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:#d8edff;background:#ffffff06}.perk span{color:var(--green);margin-right:8px}
+    .form-side{padding:38px;display:grid;place-items:center}.form{width:min(430px,100%)}.form h2{font-size:2rem;letter-spacing:-.05em;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:.86rem;font-weight:700;color:#d8edff}.field input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--text);outline:none}.field input::placeholder{color:#8daac2}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #52c3ff20}.hint{font-size:.78rem;color:var(--muted);margin:-7px 0 12px}.btn{width:100%;padding:13px 16px;margin-top:6px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#041d32;font-weight:800;cursor:pointer}.btn:disabled{opacity:.65;cursor:wait}.message{min-height:24px;margin:10px 0;color:#ffb5b5;font-size:.9rem}.message.success{color:var(--green)}.switch{text-align:center;color:var(--muted);margin:14px 0 0}.switch a{color:#dff4ff;font-weight:700}.back{display:inline-block;margin-top:16px;color:var(--muted);font-size:.9rem;text-decoration:none}.back:hover,.switch a:hover{text-decoration:underline}
+    @media(max-width:760px){body{padding:14px}.shell{grid-template-columns:1fr;min-height:auto}.intro{padding:24px;border-right:0;border-bottom:1px solid var(--line)}.intro-copy{margin:25px 0 4px}.intro h1{font-size:2.4rem}.perks{display:none}.form-side{padding:26px 24px 32px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="intro" aria-label="About breus-ug">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">B</span><span>breus-ug</span></a>
+      <div class="intro-copy"><span class="eyebrow">Get started</span><h1>Create your account.</h1><p>Register with your name, phone number, and a password you can keep secure.</p>
+        <div class="perks"><div class="perk"><span aria-hidden="true">●</span>Use your phone number to sign in</div><div class="perk"><span aria-hidden="true">●</span>Your password is private</div></div>
+      </div><div class="footnote">Already registered? Sign in anytime.</div>
+    </section>
+    <section class="form-side"><form class="form" id="signupForm">
+      <h2>Create account</h2><p class="sub">Fill in your details to get started.</p>
+      <div class="field"><label for="username">User name</label><input id="username" name="username" type="text" autocomplete="name" placeholder="Your name" minlength="2" maxlength="60" required></div>
+      <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+256 700 000000" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" minlength="8" required></div>
+      <div class="field"><label for="confirmPassword">Repeat password</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter your password again" minlength="8" required></div>
+      <p class="hint">Use at least 8 characters. Both password entries must match.</p>
+      <button class="btn" type="submit">Create account</button><p class="message" id="message" role="status" aria-live="polite"></p>
+      <p class="switch">Already have an account? <a href="./login.html">Sign in</a></p><a class="back" href="./">← Back to home</a>
+    </form></section>
+  </main>
+  <script>
+    // Set window.BREUS_API_BASE before this script when the API is hosted on another origin.
+    const API_BASE = window.BREUS_API_BASE || "/api";
+    const form = document.getElementById("signupForm");
+    const message = document.getElementById("message");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (form.password.value !== form.confirmPassword.value) { message.textContent = "Your passwords do not match."; form.confirmPassword.focus(); return; }
+      const button = form.querySelector("button[type=submit]");
+      button.disabled = true; button.textContent = "Creating account…"; message.className = "message"; message.textContent = "";
+      try {
+        const response = await fetch(`${API_BASE}/signup`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({username:form.username.value.trim(), phone:form.phone.value.trim(), password:form.password.value, confirmPassword:form.confirmPassword.value})});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to create your account. Please try again.");
+        if (data.token) sessionStorage.setItem("breus-ug-token", data.token);
+        message.className = "message success"; message.textContent = "Your account has been created.";
+        window.location.href = "./";
+      } catch (error) { message.textContent = error.message || "Could not reach the server. Please try again."; }
+      finally { button.disabled = false; button.textContent = "Create account"; }
+    });
+  </script>
+</body>
+</html>
